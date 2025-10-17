@@ -1390,49 +1390,254 @@
         // API endpoint
         const API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzPvOR-A99Pu___vYQck_oAwWxcV9ZAYgvYRp7jkyOkoWDbuF0VObI6ziGnsL0ChZZnhg/exec';
 
-        // SOLO Taxonomy Assessment Questions
-        const soloQuestions = [
-            {
-                id: 1,
-                question: "Berapa hasil dari 5 + (-3)?",
-                options: ["2", "8", "-2", "-8"],
-                correct: 0,
-                level: "unistructural"
+// SOLO Taxonomy Assessment Questions - PEPADU KARBON
+const soloQuestions = [
+    // LEVEL 1: UNI-STRUKTURAL
+    {
+        id: 1,
+        question: "Manakah yang merupakan sumber jejak karbon?",
+        options: [
+            "Bernapas",
+            "Berjalan kaki", 
+            "Kendaraan bermotor",
+            "Bersepeda"
+        ],
+        correct: 2,
+        level: "unistructural"
+    },
+    {
+        id: 2,
+        question: "Apa tujuan utama mengurangi jejak karbon?",
+        options: [
+            "Menghemat uang",
+            "Melindungi lingkungan",
+            "Membuat teknologi baru",
+            "Menambah populasi hewan"
+        ],
+        correct: 1,
+        level: "unistructural"
+    },
+    
+    // LEVEL 2: MULTI-STRUKTURAL
+    {
+        id: 3,
+        question: "Manakah yang termasuk upaya mengurangi jejak karbon?<br>1. Menggunakan transportasi umum<br>2. Mematikan lampu saat tidak digunakan<br>3. Membakar sampah<br>4. Menanam pohon",
+        options: [
+            "1, 2, dan 3",
+            "1, 2, dan 4", 
+            "2, 3, dan 4",
+            "Semua benar"
+        ],
+        correct: 1,
+        level: "multistructural"
+    },
+    {
+        id: 4,
+        question: "Urutkan dari yang jejak karbonnya TERBESAR ke TERKECIL:",
+        options: [
+            "Pesawat → Mobil → Sepeda → Cidomo",
+            "Mobil → Sepeda → Cidomo → Pesawat",
+            "Sepeda → Cidomo → Mobil → Pesawat", 
+            "Cidomo → Sepeda → Mobil → Pesawat"
+        ],
+        correct: 0,
+        level: "multistructural"
+    },
+    
+    // LEVEL 3: RELASIONAL
+    {
+        id: 5,
+        question: "Mengapa makanan yang ditanam lokal memiliki jejak karbon lebih rendah daripada makanan impor?",
+        options: [
+            "Karena lebih murah",
+            "Karena tidak membutuhkan transportasi jauh",
+            "Karena lebih sehat",
+            "Karena lebih enak"
+        ],
+        correct: 1,
+        level: "relational"
+    },
+    {
+        id: 6,
+        question: "Jika kita mengganti 10 km perjalanan mobil dengan sepeda, apa dampaknya terhadap jejak karbon?",
+        options: [
+            "Jejak karbon meningkat",
+            "Jejak karbon berkurang",
+            "Jejak karbon tetap sama",
+            "Jejak karbon tidak terpengaruh"
+        ],
+        correct: 1,
+        level: "relational"
+    },
+    
+    // LEVEL 4: ABSTRAK MELUAS
+    {
+        id: 7,
+        question: "Sebuah sekolah ingin mengurangi jejak karbon. Manakah strategi yang PALING EFEKTIF?",
+        options: [
+            "Hanya mematikan lampu di kelas",
+            "Program 'hari bebas kendaraan bermotor' + menanam cabai di sekolah",
+            "Membuat poster tentang lingkungan", 
+            "Mengadakan lomba menggambar bumi"
+        ],
+        correct: 1,
+        level: "extended_abstract"
+    },
+    {
+        id: 8,
+        question: "Jika seluruh siswa di Lombok menggunakan cidomo atau sepeda untuk pergi ke sekolah, apa dampak jangka panjangnya?",
+        options: [
+            "Hanya menghemat biaya transportasi",
+            "Mengurangi kemacetan dan emisi karbon di seluruh pulau",
+            "Membuat jalanan lebih ramai",
+            "Tidak ada dampak signifikan"
+        ],
+        correct: 1,
+        level: "extended_abstract"
+    }
+];
+
+// Update level mapping and calculation
+const levelMap = {
+    'unistructural': 'Uni-struktural',
+    'multistructural': 'Multi-struktural', 
+    'relational': 'Relasional',
+    'extended_abstract': 'Abstrak Meluas'
+};
+
+// Update level selection in games section
+function setupLevelSelection() {
+    const container = document.getElementById('levelSelection');
+    
+    const levels = [
+        { 
+            name: 'Uni-struktural', 
+            icon: '🌱', 
+            order: 0,
+            description: 'Memahami konsep dasar jejak karbon'
+        },
+        { 
+            name: 'Multi-struktural', 
+            icon: '🌿', 
+            order: 1,
+            description: 'Mengidentifikasi berbagai sumber dan solusi'
+        },
+        { 
+            name: 'Relasional', 
+            icon: '🌳', 
+            order: 2,
+            description: 'Memahami hubungan sebab-akibat'
+        },
+        { 
+            name: 'Abstrak Meluas', 
+            icon: '🏆', 
+            order: 3,
+            description: 'Membuat strategi dan berpikir sistemik'
+        }
+    ];
+
+    const currentLevelOrder = levels.find(l => l.name === studentData.level)?.order || 0;
+    
+    container.innerHTML = levels.map(level => {
+        let cardClass = 'level-card';
+        let statusClass = 'status-locked';
+        let statusText = 'Terkunci';
+        let clickHandler = '';
+        
+        if (level.order <= currentLevelOrder) {
+            cardClass += ' current';
+            statusClass = 'status-current';
+            statusText = 'Level Saat Ini';
+            clickHandler = `onclick="startGame('${level.name}')"`;
+        } else {
+            cardClass += ' locked';
+        }
+        
+        return `
+            <div class="${cardClass}" ${clickHandler}>
+                <span class="level-icon">${level.icon}</span>
+                <div class="level-title">${level.name}</div>
+                <div class="level-description">${level.description}</div>
+                <span class="level-status ${statusClass}">${statusText}</span>
+            </div>
+        `;
+    }).join('');
+}
+
+// Update level determination in assessment
+function calculateSOLOLevel(correctAnswers, totalQuestions) {
+    // Determine level based on number of correct answers
+    if (correctAnswers >= 7) return 'Abstrak Meluas';      // 7-8 correct
+    else if (correctAnswers >= 5) return 'Relasional';     // 5-6 correct  
+    else if (correctAnswers >= 3) return 'Multi-struktural'; // 3-4 correct
+    else return 'Uni-struktural';                          // 0-2 correct
+}
+
+// Update the assessment submission to use new level calculation
+async function submitAssessment() {
+    if (Object.keys(studentAnswers).length < soloQuestions.length) {
+        showInlineMessage('Silakan jawab semua pertanyaan terlebih dahulu!', 'error');
+        return;
+    }
+
+    // Show loading spinner
+    const submitBtn = document.getElementById('submitBtn');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<span class="loading-spinner"></span>Menyimpan hasil...';
+    submitBtn.disabled = true;
+
+    // Calculate correct answers
+    let correctAnswers = 0;
+    soloQuestions.forEach(question => {
+        if (studentAnswers[question.id] === question.correct) {
+            correctAnswers++;
+        }
+    });
+
+    // Determine SOLO level based on score
+    const soloLevel = calculateSOLOLevel(correctAnswers, soloQuestions.length);
+
+    try {
+        const response = await fetch(API_ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
             },
-            {
-                id: 2,
-                question: "Jika suhu pagi hari -2°C dan naik 7°C, berapa suhu sekarang?",
-                options: ["5°C", "-5°C", "9°C", "-9°C"],
-                correct: 0,
-                level: "unistructural"
-            },
-            {
-                id: 3,
-                question: "Hitunglah: (-4) × 3 + 2",
-                options: ["-10", "-14", "14", "10"],
-                correct: 0,
-                level: "multistructural"
-            },
-            {
-                id: 4,
-                question: "Sebuah lift berada di lantai 3. Turun 5 lantai, lalu naik 2 lantai. Di lantai berapa lift sekarang?",
-                options: ["Lantai 0", "Lantai 1", "Lantai -1", "Lantai 2"],
-                correct: 0,
-                level: "relational"
-            },
-            {
-                id: 5,
-                question: "Jelaskan mengapa (-2) × (-3) = 6. Apa pola yang kamu temukan?",
-                options: [
-                    "Karena dua bilangan negatif jika dikalikan hasilnya positif",
-                    "Karena -2 dan -3 sama-sama negatif",
-                    "Karena 2 × 3 = 6",
-                    "Tidak tahu"
-                ],
-                correct: 0,
-                level: "extended_abstract"
-            }
-        ];
+            body: JSON.stringify({
+                action: 'saveAssessment',
+                name: studentData.name,
+                answers: studentAnswers,
+                level: soloLevel,
+                score: correctAnswers,
+                totalQuestions: soloQuestions.length
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            studentData.level = soloLevel;
+            studentData.hasAssessment = true;
+            document.getElementById('levelDisplay').textContent = `Level: ${soloLevel}`;
+            
+            document.getElementById('assessmentSection').style.display = 'none';
+            document.getElementById('navigationMenu').classList.remove('hidden');
+            showFlipbook();
+            
+            showInlineMessage(`Asesmen selesai! Kamu berada di level ${soloLevel}`, 'success');
+        } else {
+            showInlineMessage('Gagal menyimpan hasil asesmen. Silakan coba lagi.', 'error');
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }
+        
+    } catch (error) {
+        console.error('Error submitting assessment:', error);
+        showInlineMessage('Terjadi kesalahan. Silakan coba lagi.', 'error');
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }
+}        ];
 
         // Initialize app
         async function initApp() {
