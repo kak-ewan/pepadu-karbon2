@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Pembelajaran Interaktif</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100%;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .header h1 {
+            color: white;
+            margin: 0 0 15px 0;
+            font-size: 3em;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            animation: slideInDown 1s ease-out;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.3em;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-info {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .welcome-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .input-group input {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .assessment-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question h3 {
+            color: #4a5568;
+            margin: 0 0 15px 0;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option {
+            padding: 12px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #e6fffa;
+        }
+
+        .flipbook-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .flipbook {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .page {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            min-height: 500px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .flipbook-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .page-info {
+            text-align: center;
+            margin: 20px 0;
+            color: #718096;
+            font-weight: 600;
+        }
+
+        .video-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .video-btn {
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .video-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-modal.active {
+            display: flex;
+        }
+
+        .video-modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 95%;
+            height: 90%;
+            max-width: 1000px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-modal-header {
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .video-modal-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .close-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+
+
+        .timer {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .student-name {
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #718096;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loading-content h2 {
+            margin: 20px 0 10px 0;
+            font-size: 2em;
+        }
+
+        .loading-content p {
+            margin: 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .loading-spinner-large {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            border: 6px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .timer.paused {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timer.paused:hover {
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+            transform: scale(1.05);
+        }
+
+        .pause-notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            z-index: 999;
+            text-align: center;
+            display: none;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .pause-notification.active {
+            display: block;
+        }
+
+        .pause-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+            display: none;
+        }
+
+        .pause-overlay.active {
+            display: block;
+        }
+
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1001;
+        }
+
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+        }
+
+        .chat-container {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-container.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-header h4 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            word-wrap: break-word;
+            line-height: 1.4;
+        }
+
+        .message.user {
+            background: #e3f2fd;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.assistant {
+            background: #f5f5f5;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.typing {
+            background: #f5f5f5;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 3px;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #999;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateX(-50%) translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(-50%) translateY(-100%);
+                opacity: 0;
+            }
+        }
+
+        .chat-input-container {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            outline: none;
+            font-size: 14px;
+            resize: none;
+            max-height: 80px;
+        }
+
+        .chat-input:focus {
+            border-color: #667eea;
+        }
+
+        .chat-send {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chat-send:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-send:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .navigation-menu {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: #f7fafc;
+            color: #4a5568;
+            border: 2px solid #e2e8f0;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .games-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .level-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .level-card {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .level-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .level-card.unlocked {
+            background: linear-gradient(135deg, #e6fffa 0%, #f0fff4 100%);
+            border-color: #48bb78;
+        }
+
+        .level-card.current {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .level-card.locked {
+            background: #f1f5f9;
+            border-color: #cbd5e0;
+            color: #a0aec0;
+            cursor: not-allowed;
+        }
+
+        .level-card.locked:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .level-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .level-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .level-description {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+
+        .level-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .status-unlocked {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status-current {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .status-locked {
+            background: #e2e8f0;
+            color: #718096;
+        }
+
+        .game-play-area {
+            margin-top: 30px;
+        }
+
+        .game-header {
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .game-header h3 {
+            margin: 0 0 15px 0;
+            color: #4a5568;
+        }
+
+        .game-progress {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .game-question {
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+
+        .game-question h4 {
+            color: #4a5568;
+            margin: 0 0 20px 0;
+            font-size: 1.1em;
+        }
+
+        .game-options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .game-option {
+            padding: 15px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .game-option:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+        }
+
+        .game-option.selected {
+            border-color: #667eea;
+            background: #e6fffa;
+        }
+
+        .game-option.correct {
+            border-color: #48bb78;
+            background: #c6f6d5;
+        }
+
+        .game-option.incorrect {
+            border-color: #f56565;
+            background: #fed7d7;
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .game-result {
+            margin-top: 30px;
+        }
+
+        .result-content {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .result-score {
+            margin: 30px 0;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .score-circle.excellent {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .score-circle.good {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+        }
+
+        .score-circle.poor {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+        }
+
+        #scoreText {
+            color: white;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .history-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .summary-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .summary-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .summary-content h3 {
+            margin: 0 0 5px 0;
+            color: #4a5568;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+
+        .summary-content p {
+            margin: 0;
+            color: #718096;
+            font-size: 0.9em;
+        }
+
+        .history-timeline {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .history-timeline h3 {
+            margin: 0 0 20px 0;
+            color: #4a5568;
+        }
+
+        .timeline-container {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: -1px;
+            width: 2px;
+            background: #e2e8f0;
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2em;
+            flex-shrink: 0;
+            z-index: 1;
+            position: relative;
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-date {
+            color: #718096;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            color: #4a5568;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .timeline-description {
+            color: #718096;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+
+
+        @media (max-width: 768px) {
+            .history-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+
+            
+            .timeline-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .timeline-item::before {
+                display: none;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .flipbook-controls {
+                flex-wrap: wrap;
+            }
+            
+            .video-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+
+            .video-modal-content {
+                width: 98%;
+                height: 95%;
+                border-radius: 10px;
+            }
+
+            .video-modal-header {
+                padding: 15px;
+            }
+
+            .video-modal-title {
+                font-size: 1em;
+            }
+
+            .chat-container {
+                width: 300px;
+                height: 450px;
+            }
+
+            .chat-widget {
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .level-selection {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .game-progress {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .result-content {
+                padding: 25px;
+            }
+
+            .score-circle {
+                width: 100px;
+                height: 100px;
+            }
+
+            #scoreText {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Initial Loading Screen -->
+        <div class="loading-screen" id="loadingScreen">
+            <div class="loading-content">
+                <div class="loading-spinner-large"></div>
+                <h2>Memuat Platform Pembelajaran</h2>
+                <p id="loadingStatus">Mempersiapkan data...</p>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header" id="headerSection" style="display: none;">
+            <h1 id="siteTitle">Platform Pembelajaran</h1>
+            <p id="siteDescription">Memuat informasi...</p>
+        </div>
+
+        <!-- User Info Bar -->
+        <div class="user-info hidden" id="userInfoBar">
+            <div class="student-name" id="studentNameDisplay"></div>
+            <div class="level-badge" id="levelDisplay">Level: Belum Dinilai</div>
+            <div class="timer" id="timerDisplay">Waktu Belajar: 00:00:00</div>
+        </div>
+
+        <!-- Welcome Section -->
+        <div class="welcome-section" id="welcomeSection" style="display: none;">
+            <h2>🎓 Halo Teman Belajar!</h2>
+            <p>Selamat datang di platform pembelajaran interaktif. Mari kita belajar bersama tentang operasi hitung bilangan bulat!</p>
+            
+            <div class="input-group">
+                <label for="studentName">Siapa nama kamu?</label>
+                <input type="text" id="studentName" placeholder="Tulis nama lengkap kamu di sini...">
+            </div>
+            
+            <button class="btn" onclick="checkStudent()" id="startLearningBtn">Mulai Belajar</button>
+        </div>
+
+        <!-- Assessment Section -->
+        <div class="assessment-section" id="assessmentSection">
+            <h2>📝 Asesmen Awal</h2>
+            <p>Mari kita lihat seberapa paham kamu tentang operasi hitung bilangan bulat. Jawab pertanyaan berikut dengan jujur ya!</p>
+            
+            <div id="questionsContainer"></div>
+            
+            <button class="btn" onclick="submitAssessment()" id="submitBtn" style="display: none;">Selesai Asesmen</button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="navigation-menu hidden" id="navigationMenu">
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection('flipbook')" id="navFlipbook">
+                    📚 Materi
+                </button>
+                <button class="nav-btn" onclick="showSection('games')" id="navGames">
+                    🎮 Games
+                </button>
+                <button class="nav-btn" onclick="showSection('history')" id="navHistory">
+                    📊 Riwayat
+                </button>
+            </div>
+        </div>
+
+        <!-- Flipbook Section -->
+        <div class="flipbook-container" id="flipbookSection">
+            <h2>📚 Materi Pembelajaran</h2>
+            <div class="flipbook">
+                <div id="pagesContainer">
+                    <div class="loading">Memuat materi pembelajaran...</div>
+                </div>
+                <div class="page-info" id="pageInfo"></div>
+                <div class="flipbook-controls">
+                    <button class="btn" onclick="previousPage()" id="prevBtn">⬅️ Halaman Sebelumnya</button>
+                    <button class="btn" onclick="nextPage()" id="nextBtn">Halaman Selanjutnya ➡️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="games-container" id="historySection" style="display: none;">
+            <h2>📊 Riwayat Belajar</h2>
+            <p>Lihat progres dan aktivitas belajar kamu dari waktu ke waktu</p>
+            
+            <!-- Summary Cards -->
+            <div class="history-summary">
+                <div class="summary-card">
+                    <div class="summary-icon">⏱️</div>
+                    <div class="summary-content">
+                        <h3 id="totalStudyTimeDisplay">0 menit</h3>
+                        <p>Total Waktu Belajar</p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">🎯</div>
+                    <div class="summary-content">
+                        <h3 id="currentLevelDisplay">-</h3>
+                        <p>Level Saat Ini</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Timeline -->
+            <div class="history-timeline">
+                <h3>📅 Timeline Aktivitas</h3>
+                <div class="timeline-container" id="timelineContainer">
+                    <div class="loading">Memuat riwayat belajar...</div>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Games Section -->
+        <div class="games-container" id="gamesSection" style="display: none;">
+            <h2>🎮 Games Pembelajaran</h2>
+            <p>Pilih level sesuai kemampuan kamu dan kerjakan soal-soal untuk naik level!</p>
+            
+            <!-- Level Selection -->
+            <div class="level-selection" id="levelSelection">
+                <div class="loading">Memuat level games...</div>
+            </div>
+
+            <!-- Game Play Area -->
+            <div class="game-play-area" id="gamePlayArea" style="display: none;">
+                <div class="game-header">
+                    <h3 id="gameTitle">Level Game</h3>
+                    <div class="game-progress">
+                        <span id="gameProgress">Soal 1 dari 5</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-question" id="gameQuestion">
+                    <div class="loading">Memuat soal...</div>
+                </div>
+                
+                <div class="game-controls">
+                    <button class="btn" onclick="submitGameAnswer()" id="gameSubmitBtn" style="display: none;">Jawab</button>
+                    <button class="btn" onclick="nextGameQuestion()" id="gameNextBtn" style="display: none;">Lanjut</button>
+                    <button class="btn" onclick="finishGame()" id="gameFinishBtn" style="display: none;">Selesai</button>
+                    <button class="btn" onclick="backToLevelSelection()" id="backToLevelBtn" style="background: #718096;">🔙 Kembali ke Level</button>
+                </div>
+            </div>
+
+            <!-- Game Result -->
+            <div class="game-result" id="gameResult" style="display: none;">
+                <div class="result-content">
+                    <h3 id="resultTitle">Hasil Game</h3>
+                    <div class="result-score">
+                        <div class="score-circle" id="scoreCircle">
+                            <span id="scoreText">0/5</span>
+                        </div>
+                    </div>
+                    <p id="resultMessage">Pesan hasil</p>
+                    <div class="result-actions">
+                        <button class="btn" onclick="backToLevelSelection()">Kembali ke Level</button>
+                        <button class="btn" onclick="retryGame()" id="retryBtn" style="display: none;">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Modal -->
+        <div class="video-modal" id="videoModal">
+            <div class="video-modal-content">
+                <div class="video-modal-header">
+                    <h3 class="video-modal-title" id="videoModalTitle">Video Pembelajaran</h3>
+                    <button class="close-btn" onclick="closeVideo()">&times;</button>
+                </div>
+                <video class="video-iframe" id="videoPlayer" controls style="width: 100%; height: calc(100% - 80px); background: black;">
+                    <source id="videoSource" src="" type="video/mp4">
+                    Browser Anda tidak mendukung video HTML5.
+                </video>
+            </div>
+        </div>
+
+        <!-- Pause Notification -->
+        <div class="pause-overlay" id="pauseOverlay"></div>
+        <div class="pause-notification" id="pauseNotification">
+            <h3>⏸️ Belajar Dijeda</h3>
+            <p>Waktu belajar kamu sedang dijeda. Klik tombol di bawah untuk melanjutkan belajar.</p>
+            <button class="btn" onclick="resumeLearning()">▶️ Lanjut Belajar</button>
+        </div>
+
+        <!-- Chat Widget -->
+        <div class="chat-widget" id="chatWidget" style="display: none;">
+            <div class="chat-container" id="chatContainer">
+                <div class="chat-header">
+                    <span>🤖</span>
+                    <h4>Asisten Pak Guru</h4>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message assistant">
+                        Halo! Saya Asisten Pak Guru, siap membantu kamu belajar! Ada yang ingin kamu tanyakan tentang materi hari ini? 😊
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <textarea class="chat-input" id="chatInput" placeholder="Ketik pertanyaan kamu di sini..." rows="1"></textarea>
+                    <button class="chat-send" id="chatSend" onclick="sendMessage()">
+                        <span>📤</span>
+                    </button>
+                </div>
+            </div>
+            <button class="chat-toggle" id="chatToggle" onclick="toggleChat()">
+                <span id="chatIcon">💬</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let siteInfo = {};
+        let materials = [];
+        let currentPage = 0;
+        let studentData = {};
+        let startTime = Date.now();
+        let totalStudyTime = 0;
+        let isTabActive = true;
+        let timerInterval;
+        let assessmentQuestions = [];
+        let studentAnswers = {};
+        let currentQuestionIndex = 0;
+        let chatHistory = [];
+        let isChatOpen = false;
+        let gameData = [];
+        let currentGameLevel = '';
+        let currentGameQuestions = [];
+        let currentGameQuestionIndex = 0;
+        let gameAnswers = {};
+        let gameScore = 0;
+        let pageStartTime = Date.now();
+        let pageTimeSpent = {};
+        let currentPageStartTime = Date.now();
+
+        // API endpoint
+        const API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzPvOR-A99Pu___vYQck_oAwWxcV9ZAYgvYRp7jkyOkoWDbuF0VObI6ziGnsL0ChZZnhg/exec';
+
+        // SOLO Taxonomy Assessment Questions
+        const soloQuestions = [
+            {
+                id: 1,
+                question: "Berapa hasil dari 5 + (-3)?",
+                options: ["2", "8", "-2", "-8"],
+                correct: 0,
+                level: "unistructural"
+            },
+            {
+                id: 2,
+                question: "Jika suhu pagi hari -2°C dan naik 7°C, berapa suhu sekarang?",
+                options: ["5°C", "-5°C", "9°C", "-9°C"],
+                correct: 0,
+                level: "unistructural"
+            },
+            {
+                id: 3,
+                question: "Hitunglah: (-4) × 3 + 2",
+                options: ["-10", "-14", "14", "10"],
+                correct: 0,
+                level: "multistructural"
+            },
+            {
+                id: 4,
+                question: "Sebuah lift berada di lantai 3. Turun 5 lantai, lalu naik 2 lantai. Di lantai berapa lift sekarang?",
+                options: ["Lantai 0", "Lantai 1", "Lantai -1", "Lantai 2"],
+                correct: 0,
+                level: "relational"
+            },
+            {
+                id: 5,
+                question: "Jelaskan mengapa (-2) × (-3) = 6. Apa pola yang kamu temukan?",
+                options: [
+                    "Karena dua bilangan negatif jika dikalikan hasilnya positif",
+                    "Karena -2 dan -3 sama-sama negatif",
+                    "Karena 2 × 3 = 6",
+                    "Tidak tahu"
+                ],
+                correct: 0,
+                level: "extended_abstract"
+            }
+        ];
+
+        // Initialize app
+        async function initApp() {
+            try {
+                // Update loading status
+                document.getElementById('loadingStatus').textContent = 'Memuat informasi situs...';
+                await loadSiteInfo();
+                
+                document.getElementById('loadingStatus').textContent = 'Memuat materi pembelajaran...';
+                await loadMaterials();
+                
+                document.getElementById('loadingStatus').textContent = 'Memuat data games...';
+                await loadGameData();
+                
+                document.getElementById('loadingStatus').textContent = 'Menyiapkan platform...';
+                setupEventListeners();
+                
+                // Hide loading screen and show main content
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                    document.getElementById('headerSection').style.display = 'block';
+                    document.getElementById('welcomeSection').style.display = 'block';
+                }, 500);
+                
+            } catch (error) {
+                console.error('Error initializing app:', error);
+                document.getElementById('loadingStatus').textContent = 'Terjadi kesalahan. Silakan refresh halaman.';
+            }
+        }
+
+        // Load site information
+        async function loadSiteInfo() {
+            try {
+                const response = await fetch(`${API_ENDPOINT}?action=getSiteInfo`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    }
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    siteInfo = data.data;
+                    document.getElementById('siteTitle').textContent = siteInfo.title || 'Platform Pembelajaran';
+                    document.getElementById('siteDescription').textContent = siteInfo.description || 'Platform pembelajaran interaktif';
+                }
+            } catch (error) {
+                console.error('Error loading site info:', error);
+            }
+        }
+
+        // Load materials
+        async function loadMaterials() {
+            try {
+                const response = await fetch(`${API_ENDPOINT}?action=getMaterials`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    }
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    materials = data.data.sort((a, b) => a.page - b.page);
+                    setupFlipbook();
+                }
+            } catch (error) {
+                console.error('Error loading materials:', error);
+            }
+        }
+
+        // Load game data
+        async function loadGameData() {
+            try {
+                const response = await fetch(`${API_ENDPOINT}?action=getGameData`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    }
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    gameData = data.data;
+                }
+            } catch (error) {
+                console.error('Error loading game data:', error);
+            }
+        }
+
+        // Setup flipbook
+        function setupFlipbook() {
+            const container = document.getElementById('pagesContainer');
+            container.innerHTML = '';
+            
+            materials.forEach((material, index) => {
+                const pageDiv = document.createElement('div');
+                pageDiv.className = `page ${index === 0 ? 'active' : ''}`;
+                
+                // Create video buttons HTML
+                let videoButtonsHTML = '';
+                const videoButtons = [];
+                
+                if (material.videoTitle1 && material.videoUrl1) {
+                    videoButtons.push(`
+                        <button class="video-btn" onclick="openVideo('${material.videoUrl1}', '${material.videoTitle1}')">
+                            🎥 ${material.videoTitle1}
+                        </button>
+                    `);
+                }
+                
+                if (material.videoTitle2 && material.videoUrl2) {
+                    videoButtons.push(`
+                        <button class="video-btn" onclick="openVideo('${material.videoUrl2}', '${material.videoTitle2}')">
+                            🎥 ${material.videoTitle2}
+                        </button>
+                    `);
+                }
+                
+                if (videoButtons.length > 0) {
+                    videoButtonsHTML = `
+                        <div class="video-buttons">
+                            ${videoButtons.join('')}
+                        </div>
+                    `;
+                }
+                
+                pageDiv.innerHTML = `
+                    <h3>Halaman ${material.page}</h3>
+                    <img src="${material.imageUrl}" alt="Halaman ${material.page}" onerror="this.src=''; this.alt='Gambar gagal dimuat'; this.style.display='none';">
+                    ${videoButtonsHTML}
+                `;
+                container.appendChild(pageDiv);
+            });
+            
+            updatePageInfo();
+        }
+
+        // Show inline message function
+        function showInlineMessage(message, type = 'info') {
+            // Remove existing message if any
+            const existingMessage = document.querySelector('.inline-message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `inline-message ${type}`;
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: ${type === 'error' ? '#fed7d7' : type === 'success' ? '#c6f6d5' : '#bee3f8'};
+                color: ${type === 'error' ? '#c53030' : type === 'success' ? '#22543d' : '#2b6cb0'};
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 1002;
+                font-weight: 600;
+                max-width: 90%;
+                text-align: center;
+                animation: slideDown 0.3s ease;
+            `;
+            messageDiv.textContent = message;
+
+            document.body.appendChild(messageDiv);
+
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.style.animation = 'slideUp 0.3s ease';
+                    setTimeout(() => messageDiv.remove(), 300);
+                }
+            }, 3000);
+        }
+
+        // Check student
+        async function checkStudent() {
+            const name = document.getElementById('studentName').value.trim();
+            if (!name) {
+                showInlineMessage('Silakan masukkan nama kamu terlebih dahulu!', 'error');
+                return;
+            }
+
+            // Show loading on button
+            const startBtn = document.getElementById('startLearningBtn');
+            const originalText = startBtn.innerHTML;
+            startBtn.innerHTML = '<span class="loading-spinner"></span>Mempersiapkan data...';
+            startBtn.disabled = true;
+
+            try {
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify({
+                        action: 'checkStudent',
+                        name: name
+                    })
+                });
+                
+                const data = await response.json();
+                
+                studentData = {
+                    name: name,
+                    hasAssessment: data.hasAssessment || false,
+                    level: data.level || 'Belum Dinilai'
+                };
+
+                // Record new session start
+                await recordSessionStart();
+
+                document.getElementById('studentNameDisplay').textContent = `👋 ${name}`;
+                document.getElementById('levelDisplay').textContent = `Level: ${studentData.level}`;
+                
+                document.getElementById('welcomeSection').style.display = 'none';
+                document.getElementById('userInfoBar').classList.remove('hidden');
+                document.getElementById('chatWidget').style.display = 'block';
+                startTimer();
+                
+                if (studentData.hasAssessment && studentData.level !== 'Belum Dinilai') {
+                    // Student has completed assessment, show full platform
+                    document.getElementById('navigationMenu').classList.remove('hidden');
+                    showFlipbook();
+                } else {
+                    // Student needs to complete assessment first
+                    showAssessment();
+                }
+                
+            } catch (error) {
+                console.error('Error checking student:', error);
+                showInlineMessage('Terjadi kesalahan. Silakan coba lagi.', 'error');
+                
+                // Reset button
+                startBtn.innerHTML = originalText;
+                startBtn.disabled = false;
+            }
+        }
+
+        // Show assessment
+        function showAssessment() {
+            assessmentQuestions = [...soloQuestions];
+            currentQuestionIndex = 0;
+            showCurrentQuestion();
+            
+            document.getElementById('assessmentSection').style.display = 'block';
+        }
+
+        // Show current question
+        function showCurrentQuestion() {
+            const container = document.getElementById('questionsContainer');
+            const currentQ = assessmentQuestions[currentQuestionIndex];
+            
+            container.innerHTML = `
+                <div class="question">
+                    <h3>Pertanyaan ${currentQuestionIndex + 1} dari ${assessmentQuestions.length}</h3>
+                    <p>${currentQ.question}</p>
+                    <div class="options">
+                        ${currentQ.options.map((option, optIndex) => `
+                            <div class="option" onclick="selectCurrentOption(${optIndex})">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            // Show appropriate button
+            const submitBtn = document.getElementById('submitBtn');
+            if (currentQuestionIndex === assessmentQuestions.length - 1) {
+                submitBtn.textContent = 'Selesai Asesmen';
+                submitBtn.style.display = 'block';
+                submitBtn.onclick = submitAssessment;
+            } else {
+                submitBtn.textContent = 'Lanjut ke Pertanyaan Berikutnya';
+                submitBtn.style.display = 'none'; // Hide until answer is selected
+                submitBtn.onclick = nextQuestion;
+            }
+        }
+
+        // Select current option
+        function selectCurrentOption(optionIndex) {
+            const currentQ = assessmentQuestions[currentQuestionIndex];
+            studentAnswers[currentQ.id] = optionIndex;
+            
+            // Update UI
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[optionIndex].classList.add('selected');
+            
+            // Show next button
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.style.display = 'block';
+        }
+
+        // Next question
+        function nextQuestion() {
+            if (currentQuestionIndex < assessmentQuestions.length - 1) {
+                currentQuestionIndex++;
+                showCurrentQuestion();
+            }
+        }
+
+        // Submit assessment
+        async function submitAssessment() {
+            if (Object.keys(studentAnswers).length < assessmentQuestions.length) {
+                showInlineMessage('Silakan jawab semua pertanyaan terlebih dahulu!', 'error');
+                return;
+            }
+
+            // Show loading spinner
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="loading-spinner"></span>Menyimpan hasil...';
+            submitBtn.disabled = true;
+
+            // Calculate SOLO level based on last correct answer in sequence
+            let soloLevel = 'Prestructural';
+            let correctAnswers = 0;
+            let lastCorrectLevel = 'Prestructural';
+
+            // Check answers in order (1 to 5)
+            for (let i = 0; i < assessmentQuestions.length; i++) {
+                const question = assessmentQuestions[i];
+                if (studentAnswers[question.id] === question.correct) {
+                    correctAnswers++;
+                    lastCorrectLevel = question.level;
+                } else {
+                    // Stop at first wrong answer - level is determined by last correct answer
+                    break;
+                }
+            }
+
+            // Map level names to display names
+            const levelMap = {
+                'prestructural': 'Prestructural',
+                'unistructural': 'Unistructural', 
+                'multistructural': 'Multistructural',
+                'relational': 'Relational',
+                'extended_abstract': 'Extended Abstract'
+            };
+
+            soloLevel = levelMap[lastCorrectLevel] || 'Prestructural';
+
+            try {
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify({
+                        action: 'saveAssessment',
+                        name: studentData.name,
+                        answers: studentAnswers,
+                        level: soloLevel,
+                        score: correctAnswers
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    studentData.level = soloLevel;
+                    studentData.hasAssessment = true;
+                    document.getElementById('levelDisplay').textContent = `Level: ${soloLevel}`;
+                    
+                    document.getElementById('assessmentSection').style.display = 'none';
+                    document.getElementById('navigationMenu').classList.remove('hidden');
+                    showFlipbook();
+                } else {
+                    showInlineMessage('Gagal menyimpan hasil asesmen. Silakan coba lagi.', 'error');
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+                
+            } catch (error) {
+                console.error('Error submitting assessment:', error);
+                showInlineMessage('Terjadi kesalahan. Silakan coba lagi.', 'error');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Show flipbook
+        function showFlipbook() {
+            document.getElementById('flipbookSection').style.display = 'block';
+            setupLevelSelection();
+            updatePageInfo();
+            
+            // Start tracking first page
+            currentPageStartTime = Date.now();
+        }
+
+        // Navigation functions
+        function nextPage() {
+            if (currentPage < materials.length - 1) {
+                // Track time spent on current page
+                trackPageTime(currentPage);
+                
+                document.querySelectorAll('.page')[currentPage].classList.remove('active');
+                currentPage++;
+                document.querySelectorAll('.page')[currentPage].classList.add('active');
+                
+                // Start tracking new page
+                currentPageStartTime = Date.now();
+                updatePageInfo();
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 0) {
+                // Track time spent on current page
+                trackPageTime(currentPage);
+                
+                document.querySelectorAll('.page')[currentPage].classList.remove('active');
+                currentPage--;
+                document.querySelectorAll('.page')[currentPage].classList.add('active');
+                
+                // Start tracking new page
+                currentPageStartTime = Date.now();
+                updatePageInfo();
+            }
+        }
+
+        function updatePageInfo() {
+            const pageInfo = document.getElementById('pageInfo');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (materials.length > 0) {
+                pageInfo.textContent = `Halaman ${currentPage + 1} dari ${materials.length}`;
+                prevBtn.style.display = currentPage > 0 ? 'inline-block' : 'none';
+                nextBtn.style.display = currentPage < materials.length - 1 ? 'inline-block' : 'none';
+            }
+        }
+
+        // Video modal functions
+        function openVideo(url, title) {
+            document.getElementById('videoModalTitle').textContent = title;
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoSource = document.getElementById('videoSource');
+            
+            videoSource.src = url;
+            videoPlayer.load();
+            document.getElementById('videoModal').classList.add('active');
+            
+            // Pause timer when modal is open
+            isTabActive = false;
+        }
+
+        function closeVideo() {
+            document.getElementById('videoModal').classList.remove('active');
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoSource = document.getElementById('videoSource');
+            
+            videoPlayer.pause();
+            videoSource.src = '';
+            videoPlayer.load();
+            
+            // Resume timer when modal is closed
+            isTabActive = true;
+        }
+
+        // Timer functions
+        function startTimer() {
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function updateTimer() {
+            if (isTabActive) {
+                totalStudyTime++;
+                const hours = Math.floor(totalStudyTime / 3600);
+                const minutes = Math.floor((totalStudyTime % 3600) / 60);
+                const seconds = totalStudyTime % 60;
+                
+                document.getElementById('timerDisplay').textContent = 
+                    `Waktu Belajar: ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+
+        // Pause learning
+        function pauseLearning() {
+            isTabActive = false;
+            const timerDisplay = document.getElementById('timerDisplay');
+            timerDisplay.classList.add('paused');
+            timerDisplay.onclick = showPauseNotification;
+            document.getElementById('pauseOverlay').classList.add('active');
+            document.getElementById('pauseNotification').classList.add('active');
+        }
+
+        // Resume learning
+        function resumeLearning() {
+            isTabActive = true;
+            const timerDisplay = document.getElementById('timerDisplay');
+            timerDisplay.classList.remove('paused');
+            timerDisplay.onclick = null;
+            document.getElementById('pauseOverlay').classList.remove('active');
+            document.getElementById('pauseNotification').classList.remove('active');
+        }
+
+        // Show pause notification
+        function showPauseNotification() {
+            document.getElementById('pauseOverlay').classList.add('active');
+            document.getElementById('pauseNotification').classList.add('active');
+        }
+
+        // Chat functions
+        function toggleChat() {
+            isChatOpen = !isChatOpen;
+            const chatContainer = document.getElementById('chatContainer');
+            const chatIcon = document.getElementById('chatIcon');
+            
+            if (isChatOpen) {
+                chatContainer.classList.add('active');
+                chatIcon.textContent = '✖️';
+            } else {
+                chatContainer.classList.remove('active');
+                chatIcon.textContent = '💬';
+            }
+        }
+
+        async function sendMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const message = chatInput.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message to chat
+            addMessageToChat(message, 'user');
+            chatInput.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Disable send button
+            const sendBtn = document.getElementById('chatSend');
+            sendBtn.disabled = true;
+            
+            try {
+                // Send message to API
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify({
+                        action: 'chatWithGemini',
+                        message: message,
+                        studentName: studentData.name,
+                        chatHistory: chatHistory
+                    })
+                });
+                
+                const data = await response.json();
+                
+                // Remove typing indicator
+                hideTypingIndicator();
+                
+                if (data.success) {
+                    // Add assistant response to chat
+                    addMessageToChat(data.response, 'assistant');
+                    
+                    // Update chat history
+                    chatHistory.push({
+                        role: 'user',
+                        content: message
+                    });
+                    chatHistory.push({
+                        role: 'assistant',
+                        content: data.response
+                    });
+                } else {
+                    addMessageToChat('Maaf, terjadi kesalahan. Silakan coba lagi.', 'assistant');
+                }
+                
+            } catch (error) {
+                console.error('Error sending message:', error);
+                hideTypingIndicator();
+                addMessageToChat('Maaf, terjadi kesalahan koneksi. Silakan coba lagi.', 'assistant');
+            }
+            
+            // Re-enable send button
+            sendBtn.disabled = false;
+        }
+
+        function addMessageToChat(message, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.textContent = message;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const chatMessages = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message typing';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <span>Asisten Pak Guru sedang mengetik</span>
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Tab visibility
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden) {
+                    pauseLearning();
+                } else {
+                    // Don't auto-resume, let user click to resume
+                }
+            });
+
+            // Window focus/blur
+            window.addEventListener('focus', function() {
+                // Don't auto-resume, let user click to resume
+            });
+
+            window.addEventListener('blur', function() {
+                pauseLearning();
+            });
+
+            // Save study time periodically
+            setInterval(saveStudyTime, 30000); // Save every 30 seconds
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (document.getElementById('videoModal').classList.contains('active')) {
+                    if (e.key === 'Escape') {
+                        closeVideo();
+                    }
+                } else if (document.getElementById('flipbookSection').style.display !== 'none') {
+                    if (e.key === 'ArrowLeft') previousPage();
+                    if (e.key === 'ArrowRight') nextPage();
+                }
+            });
+
+            // Close modal when clicking outside
+            document.getElementById('videoModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeVideo();
+                }
+            });
+
+            // Chat input event listeners
+            const chatInput = document.getElementById('chatInput');
+            chatInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+
+            // Auto-resize chat input
+            chatInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 80) + 'px';
+            });
+        }
+
+        // Record session start
+        async function recordSessionStart() {
+            if (studentData.name) {
+                try {
+                    await fetch(API_ENDPOINT, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'text/plain;charset=utf-8'
+                        },
+                        body: JSON.stringify({
+                            action: 'recordSession',
+                            name: studentData.name,
+                            sessionType: 'login'
+                        })
+                    });
+                } catch (error) {
+                    console.error('Error recording session:', error);
+                }
+            }
+        }
+
+        // Save study time
+        async function saveStudyTime() {
+            if (studentData.name && totalStudyTime > 0) {
+                try {
+                    await fetch(API_ENDPOINT, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'text/plain;charset=utf-8'
+                        },
+                        body: JSON.stringify({
+                            action: 'saveStudyTime',
+                            name: studentData.name,
+                            studyTime: totalStudyTime
+                        })
+                    });
+                } catch (error) {
+                    console.error('Error saving study time:', error);
+                }
+            }
+        }
+
+        // Initialize app when page loads
+        window.addEventListener('load', initApp);
+        
+        // Navigation functions
+        function showSection(section) {
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            if (section === 'flipbook') {
+                document.getElementById('navFlipbook').classList.add('active');
+                document.getElementById('flipbookSection').style.display = 'block';
+                document.getElementById('gamesSection').style.display = 'none';
+                document.getElementById('historySection').style.display = 'none';
+            } else if (section === 'games') {
+                document.getElementById('navGames').classList.add('active');
+                document.getElementById('flipbookSection').style.display = 'none';
+                document.getElementById('gamesSection').style.display = 'block';
+                document.getElementById('historySection').style.display = 'none';
+                setupLevelSelection();
+            } else if (section === 'history') {
+                document.getElementById('navHistory').classList.add('active');
+                document.getElementById('flipbookSection').style.display = 'none';
+                document.getElementById('gamesSection').style.display = 'none';
+                document.getElementById('historySection').style.display = 'block';
+                loadHistoryData();
+            }
+        }
+
+        // Setup level selection
+        function setupLevelSelection() {
+            const container = document.getElementById('levelSelection');
+            
+            const levels = [
+                { 
+                    name: 'Prestructural', 
+                    icon: '🌱', 
+                    order: 0
+                },
+                { 
+                    name: 'Unistructural', 
+                    icon: '🌿', 
+                    order: 1
+                },
+                { 
+                    name: 'Multistructural', 
+                    icon: '🌳', 
+                    order: 2
+                },
+                { 
+                    name: 'Relational', 
+                    icon: '🏆', 
+                    order: 3
+                },
+                { 
+                    name: 'Extended Abstract', 
+                    icon: '🎯', 
+                    order: 4
+                }
+            ];
+
+            const currentLevelOrder = levels.find(l => l.name === studentData.level)?.order || 0;
+            
+            container.innerHTML = levels.map(level => {
+                let cardClass = 'level-card';
+                let statusClass = 'status-locked';
+                let statusText = 'Terkunci';
+                let clickHandler = '';
+                
+                if (level.order < currentLevelOrder) {
+                    cardClass += ' unlocked';
+                    statusClass = 'status-unlocked';
+                    statusText = 'Selesai';
+                    clickHandler = `onclick="startGame('${level.name}')"`;
+                } else if (level.order === currentLevelOrder) {
+                    cardClass += ' current';
+                    statusClass = 'status-current';
+                    statusText = 'Level Saat Ini';
+                    clickHandler = `onclick="startGame('${level.name}')"`;
+                } else {
+                    cardClass += ' locked';
+                }
+                
+                return `
+                    <div class="${cardClass}" ${clickHandler}>
+                        <span class="level-icon">${level.icon}</span>
+                        <div class="level-title">${level.name}</div>
+                        <span class="level-status ${statusClass}">${statusText}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Start game
+        function startGame(level) {
+            console.log('Starting game for level:', level);
+            console.log('Available game data:', gameData);
+            
+            const levelData = gameData.find(g => g.level === level);
+            if (!levelData) {
+                showInlineMessage('Data game untuk level ini belum tersedia.', 'error');
+                return;
+            }
+
+            currentGameLevel = level;
+            
+            // Use questions array from Apps Script response
+            currentGameQuestions = levelData.questions || [];
+            
+            console.log('Questions for level:', currentGameQuestions);
+
+            if (currentGameQuestions.length === 0) {
+                showInlineMessage('Soal untuk level ini belum tersedia.', 'error');
+                return;
+            }
+
+            currentGameQuestionIndex = 0;
+            gameAnswers = {};
+            gameScore = 0;
+
+            document.getElementById('levelSelection').style.display = 'none';
+            document.getElementById('gamePlayArea').style.display = 'block';
+            document.getElementById('gameResult').style.display = 'none';
+
+            document.getElementById('gameTitle').textContent = `Level ${level}`;
+            showGameQuestion();
+        }
+
+        // Show game question
+        function showGameQuestion() {
+            const questionData = currentGameQuestions[currentGameQuestionIndex];
+            const questionNumber = currentGameQuestionIndex + 1;
+            const totalQuestions = currentGameQuestions.length;
+
+            document.getElementById('gameProgress').textContent = `Soal ${questionNumber} dari ${totalQuestions}`;
+            document.getElementById('progressFill').style.width = `${(questionNumber / totalQuestions) * 100}%`;
+
+            if (!questionData || !questionData.question) {
+                document.getElementById('gameQuestion').innerHTML = `
+                    <h4>Soal ${questionNumber}</h4>
+                    <p>Soal tidak tersedia</p>
+                `;
+                return;
+            }
+
+            const question = questionData.question;
+            const correctAnswer = questionData.correctAnswer;
+            const wrongAnswer = questionData.wrongAnswer;
+
+            // Randomize option order
+            const options = [correctAnswer, wrongAnswer];
+            const shuffledOptions = [...options].sort(() => Math.random() - 0.5);
+            const correctIndex = shuffledOptions.indexOf(correctAnswer);
+
+            // Store correct answer
+            gameAnswers[currentGameQuestionIndex] = { correct: correctIndex, selected: null };
+
+            document.getElementById('gameQuestion').innerHTML = `
+                <h4>Soal ${questionNumber}</h4>
+                <p>${question}</p>
+                <div class="game-options">
+                    ${shuffledOptions.map((option, index) => `
+                        <div class="game-option" onclick="selectGameOption(${index})">
+                            ${option}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // Reset buttons
+            document.getElementById('gameSubmitBtn').style.display = 'none';
+            document.getElementById('gameNextBtn').style.display = 'none';
+            document.getElementById('gameFinishBtn').style.display = 'none';
+        }
+
+        // Select game option
+        function selectGameOption(optionIndex) {
+            gameAnswers[currentGameQuestionIndex].selected = optionIndex;
+            
+            // Update UI
+            const options = document.querySelectorAll('.game-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[optionIndex].classList.add('selected');
+            
+            // Show submit button
+            document.getElementById('gameSubmitBtn').style.display = 'inline-block';
+        }
+
+        // Submit game answer
+        function submitGameAnswer() {
+            const currentAnswer = gameAnswers[currentGameQuestionIndex];
+            const isCorrect = currentAnswer.selected === currentAnswer.correct;
+            
+            if (isCorrect) {
+                gameScore++;
+            }
+
+            // Show correct/incorrect feedback
+            const options = document.querySelectorAll('.game-option');
+            options.forEach((opt, index) => {
+                if (index === currentAnswer.correct) {
+                    opt.classList.add('correct');
+                } else if (index === currentAnswer.selected && !isCorrect) {
+                    opt.classList.add('incorrect');
+                }
+                opt.style.pointerEvents = 'none';
+            });
+
+            // Hide submit button, show next/finish button
+            document.getElementById('gameSubmitBtn').style.display = 'none';
+            
+            if (currentGameQuestionIndex < currentGameQuestions.length - 1) {
+                document.getElementById('gameNextBtn').style.display = 'inline-block';
+            } else {
+                document.getElementById('gameFinishBtn').style.display = 'inline-block';
+            }
+        }
+
+        // Next game question
+        function nextGameQuestion() {
+            if (currentGameQuestionIndex < currentGameQuestions.length - 1) {
+                currentGameQuestionIndex++;
+                showGameQuestion();
+            }
+        }
+
+        // Finish game
+        async function finishGame() {
+            const totalQuestions = currentGameQuestions.length;
+            const percentage = Math.round((gameScore / totalQuestions) * 100);
+            
+            // Determine if level up
+            let levelUp = false;
+            let newLevel = studentData.level;
+            
+            if (percentage >= 80) { // 80% or higher to level up
+                const levels = ['Prestructural', 'Unistructural', 'Multistructural', 'Relational', 'Extended Abstract'];
+                const currentIndex = levels.indexOf(studentData.level);
+                const gameIndex = levels.indexOf(currentGameLevel);
+                
+                if (gameIndex === currentIndex && currentIndex < levels.length - 1) {
+                    levelUp = true;
+                    newLevel = levels[currentIndex + 1];
+                }
+            }
+
+            // Save game result
+            try {
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify({
+                        action: 'saveGameResult',
+                        name: studentData.name,
+                        level: currentGameLevel,
+                        score: gameScore,
+                        total: totalQuestions,
+                        percentage: percentage,
+                        newLevel: newLevel
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success && levelUp) {
+                    studentData.level = newLevel;
+                    document.getElementById('levelDisplay').textContent = `Level: ${newLevel}`;
+                }
+            } catch (error) {
+                console.error('Error saving game result:', error);
+            }
+
+            // Show result
+            showGameResult(gameScore, totalQuestions, percentage, levelUp, newLevel);
+        }
+
+        // Show game result
+        function showGameResult(score, total, percentage, levelUp, newLevel) {
+            document.getElementById('gamePlayArea').style.display = 'none';
+            document.getElementById('gameResult').style.display = 'block';
+
+            const scoreCircle = document.getElementById('scoreCircle');
+            const scoreText = document.getElementById('scoreText');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultMessage = document.getElementById('resultMessage');
+            const retryBtn = document.getElementById('retryBtn');
+
+            scoreText.textContent = `${score}/${total}`;
+            
+            // Set circle color based on score
+            scoreCircle.className = 'score-circle';
+            if (percentage >= 80) {
+                scoreCircle.classList.add('excellent');
+                resultTitle.textContent = '🎉 Luar Biasa!';
+            } else if (percentage >= 60) {
+                scoreCircle.classList.add('good');
+                resultTitle.textContent = '👍 Bagus!';
+            } else {
+                scoreCircle.classList.add('poor');
+                resultTitle.textContent = '💪 Tetap Semangat!';
+            }
+
+            // Set message
+            let message = `Kamu berhasil menjawab ${score} dari ${total} soal dengan benar (${percentage}%).`;
+            
+            if (levelUp) {
+                message += ` 🎊 Selamat! Kamu naik ke level ${newLevel}!`;
+                retryBtn.style.display = 'none';
+            } else if (percentage < 80 && currentGameLevel === studentData.level) {
+                message += ` Coba lagi untuk membuka level selanjutnya! (Minimal 80% untuk naik level)`;
+                retryBtn.style.display = 'inline-block';
+            } else {
+                retryBtn.style.display = 'inline-block';
+            }
+
+            resultMessage.textContent = message;
+        }
+
+        // Back to level selection
+        function backToLevelSelection() {
+            document.getElementById('levelSelection').style.display = 'grid';
+            document.getElementById('gamePlayArea').style.display = 'none';
+            document.getElementById('gameResult').style.display = 'none';
+            setupLevelSelection(); // Refresh level selection
+        }
+
+        // Retry game
+        function retryGame() {
+            startGame(currentGameLevel);
+        }
+
+        // Track page time function
+        function trackPageTime(pageIndex) {
+            if (currentPageStartTime && materials[pageIndex]) {
+                const timeSpent = Math.floor((Date.now() - currentPageStartTime) / 1000);
+                const pageNumber = materials[pageIndex].page;
+                
+                if (!pageTimeSpent[pageNumber]) {
+                    pageTimeSpent[pageNumber] = 0;
+                }
+                pageTimeSpent[pageNumber] += timeSpent;
+                
+                // Save to server - record page visit
+                recordPageVisit(pageNumber, timeSpent);
+            }
+        }
+
+        // Record page visit to server
+        async function recordPageVisit(pageNumber, timeSpent) {
+            if (studentData.name && timeSpent > 0) {
+                try {
+                    await fetch(API_ENDPOINT, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'text/plain;charset=utf-8'
+                        },
+                        body: JSON.stringify({
+                            action: 'recordPageVisit',
+                            name: studentData.name,
+                            pageNumber: pageNumber,
+                            timeSpent: timeSpent,
+                            timestamp: new Date().toISOString()
+                        })
+                    });
+                } catch (error) {
+                    console.error('Error recording page visit:', error);
+                }
+            }
+        }
+
+        // Load history data
+        async function loadHistoryData() {
+            if (!studentData.name) return;
+            
+            try {
+                const response = await fetch(`${API_ENDPOINT}?action=getHistoryData&name=${encodeURIComponent(studentData.name)}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    }
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    displayHistoryData(data.data);
+                } else {
+                    displayEmptyHistory();
+                }
+            } catch (error) {
+                console.error('Error loading history:', error);
+                displayEmptyHistory();
+            }
+        }
+
+        // Display history data
+        function displayHistoryData(historyData) {
+            // Update summary cards
+            const totalMinutes = Math.floor((historyData.summary?.totalTime || 0) / 60);
+            
+            document.getElementById('totalStudyTimeDisplay').textContent = `${totalMinutes} menit`;
+            document.getElementById('currentLevelDisplay').textContent = historyData.summary?.currentLevel || studentData.level || '-';
+
+            // Display timeline
+            displayTimeline(historyData.timeline || []);
+            
+
+        }
+
+        // Display empty history
+        function displayEmptyHistory() {
+            document.getElementById('totalStudyTimeDisplay').textContent = '0 menit';
+            document.getElementById('currentLevelDisplay').textContent = studentData.level || '-';
+            
+            document.getElementById('timelineContainer').innerHTML = `
+                <div style="text-align: center; padding: 40px; color: #718096;">
+                    <div style="font-size: 3em; margin-bottom: 15px;">📚</div>
+                    <h4>Belum Ada Aktivitas</h4>
+                    <p>Mulai belajar untuk melihat riwayat aktivitas kamu!</p>
+                </div>
+            `;
+            
+
+        }
+
+        // Display timeline
+        function displayTimeline(timeline) {
+            const container = document.getElementById('timelineContainer');
+            
+            if (timeline.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #718096;">
+                        <div style="font-size: 3em; margin-bottom: 15px;">📚</div>
+                        <h4>Belum Ada Aktivitas</h4>
+                        <p>Mulai belajar untuk melihat riwayat aktivitas kamu!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const timelineHTML = timeline.map(activity => {
+                // Parse date string from Apps Script format (dd/MM/yyyy HH:mm)
+                const dateParts = activity.date.split(' ');
+                const dateOnly = dateParts[0].split('/');
+                const timeOnly = dateParts[1];
+                
+                // Create proper date object (MM/dd/yyyy format for Date constructor)
+                const properDate = new Date(`${dateOnly[1]}/${dateOnly[0]}/${dateOnly[2]} ${timeOnly}`);
+                
+                const dateStr = properDate.toLocaleDateString('id-ID', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                const timeStr = timeOnly;
+                
+                const duration = Math.floor(activity.duration / 60);
+                const icon = activity.type === 'asesmen' ? '📝' : activity.type === 'game' ? '🎮' : '📚';
+                
+                let title = '';
+                if (activity.type === 'asesmen') {
+                    title = 'Asesmen Awal';
+                } else if (activity.type === 'game') {
+                    title = 'Game Pembelajaran';
+                } else {
+                    title = 'Belajar Materi';
+                }
+                
+                let durationText = '';
+                if (duration > 0) {
+                    durationText = ` • Durasi: ${duration} menit`;
+                }
+                
+                return `
+                    <div class="timeline-item">
+                        <div class="timeline-icon">${icon}</div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">${dateStr} • ${timeStr}</div>
+                            <div class="timeline-title">${title}</div>
+                            <div class="timeline-description">${activity.description}${durationText}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = timelineHTML;
+        }
+
+
+
+        // Save study time before page unload
+        window.addEventListener('beforeunload', function() {
+            // Track current page time before leaving
+            if (currentPageStartTime && materials[currentPage]) {
+                trackPageTime(currentPage);
+            }
+            saveStudyTime();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98ffc6200503a396',t:'MTc2MDcwMzg3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
