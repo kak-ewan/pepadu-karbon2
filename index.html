@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Platform Pembelajaran Interaktif</title>
+    <title>Platform Pembelajaran PEPADU KARBON</title>
     <style>
         body {
             box-sizing: border-box;
@@ -341,8 +341,6 @@
         .close-btn:hover {
             background: rgba(255,255,255,0.2);
         }
-
-
 
         .timer {
             background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
@@ -1063,14 +1061,10 @@
             line-height: 1.4;
         }
 
-
-
         @media (max-width: 768px) {
             .history-summary {
                 grid-template-columns: repeat(2, 1fr);
             }
-            
-
             
             .timeline-item {
                 flex-direction: column;
@@ -1165,8 +1159,8 @@
 
         <!-- Header -->
         <div class="header" id="headerSection" style="display: none;">
-            <h1 id="siteTitle">Platform Pembelajaran</h1>
-            <p id="siteDescription">Memuat informasi...</p>
+            <h1 id="siteTitle">PEPADU KARBON</h1>
+            <p id="siteDescription">Platform Pembelajaran Interaktif Jejak Karbon</p>
         </div>
 
         <!-- User Info Bar -->
@@ -1178,8 +1172,8 @@
 
         <!-- Welcome Section -->
         <div class="welcome-section" id="welcomeSection" style="display: none;">
-            <h2>🎓 Halo Teman Belajar!</h2>
-            <p>Selamat datang di platform pembelajaran interaktif. Mari kita belajar bersama tentang operasi hitung bilangan bulat!</p>
+            <h2>🌍 Halo Pejuang Iklim!</h2>
+            <p>Selamat datang di platform pembelajaran PEPADU KARBON. Mari kita belajar bersama tentang jejak karbon dan cara mengurangi dampaknya terhadap lingkungan!</p>
             
             <div class="input-group">
                 <label for="studentName">Siapa nama kamu?</label>
@@ -1191,8 +1185,8 @@
 
         <!-- Assessment Section -->
         <div class="assessment-section" id="assessmentSection">
-            <h2>📝 Asesmen Awal</h2>
-            <p>Mari kita lihat seberapa paham kamu tentang operasi hitung bilangan bulat. Jawab pertanyaan berikut dengan jujur ya!</p>
+            <h2>📝 Asesmen Diagnostik PEPADU KARBON</h2>
+            <p>Mari kita lihat seberapa paham kamu tentang jejak karbon dan dampaknya terhadap lingkungan. Jawab pertanyaan berikut dengan jujur ya!</p>
             
             <div id="questionsContainer"></div>
             
@@ -1259,8 +1253,6 @@
                     <div class="loading">Memuat riwayat belajar...</div>
                 </div>
             </div>
-
-
         </div>
 
         <!-- Games Section -->
@@ -1346,7 +1338,7 @@
                 </div>
                 <div class="chat-messages" id="chatMessages">
                     <div class="message assistant">
-                        Halo! Saya Asisten Pak Guru, siap membantu kamu belajar! Ada yang ingin kamu tanyakan tentang materi hari ini? 😊
+                        Halo! Saya Asisten Pak Guru, siap membantu kamu belajar tentang jejak karbon! Ada yang ingin kamu tanyakan tentang materi hari ini? 😊
                     </div>
                 </div>
                 <div class="chat-input-container">
@@ -1388,256 +1380,122 @@
         let currentPageStartTime = Date.now();
 
         // API endpoint
-        const API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzPvOR-A99Pu___vYQck_oAwWxcV9ZAYgvYRp7jkyOkoWDbuF0VObI6ziGnsL0ChZZnhg/exec';
+        const API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwGVH4slo7-PEUAfD-LA9BegjZ00Xq8gw1LpgI4eui4kv_j3voOiDKOER3eY_iWnpaW/exec';
 
-// SOLO Taxonomy Assessment Questions - PEPADU KARBON
-const soloQuestions = [
-    // LEVEL 1: UNI-STRUKTURAL
-    {
-        id: 1,
-        question: "Manakah yang merupakan sumber jejak karbon?",
-        options: [
-            "Bernapas",
-            "Berjalan kaki", 
-            "Kendaraan bermotor",
-            "Bersepeda"
-        ],
-        correct: 2,
-        level: "unistructural"
-    },
-    {
-        id: 2,
-        question: "Apa tujuan utama mengurangi jejak karbon?",
-        options: [
-            "Menghemat uang",
-            "Melindungi lingkungan",
-            "Membuat teknologi baru",
-            "Menambah populasi hewan"
-        ],
-        correct: 1,
-        level: "unistructural"
-    },
-    
-    // LEVEL 2: MULTI-STRUKTURAL
-    {
-        id: 3,
-        question: "Manakah yang termasuk upaya mengurangi jejak karbon?<br>1. Menggunakan transportasi umum<br>2. Mematikan lampu saat tidak digunakan<br>3. Membakar sampah<br>4. Menanam pohon",
-        options: [
-            "1, 2, dan 3",
-            "1, 2, dan 4", 
-            "2, 3, dan 4",
-            "Semua benar"
-        ],
-        correct: 1,
-        level: "multistructural"
-    },
-    {
-        id: 4,
-        question: "Urutkan dari yang jejak karbonnya TERBESAR ke TERKECIL:",
-        options: [
-            "Pesawat → Mobil → Sepeda → Cidomo",
-            "Mobil → Sepeda → Cidomo → Pesawat",
-            "Sepeda → Cidomo → Mobil → Pesawat", 
-            "Cidomo → Sepeda → Mobil → Pesawat"
-        ],
-        correct: 0,
-        level: "multistructural"
-    },
-    
-    // LEVEL 3: RELASIONAL
-    {
-        id: 5,
-        question: "Mengapa makanan yang ditanam lokal memiliki jejak karbon lebih rendah daripada makanan impor?",
-        options: [
-            "Karena lebih murah",
-            "Karena tidak membutuhkan transportasi jauh",
-            "Karena lebih sehat",
-            "Karena lebih enak"
-        ],
-        correct: 1,
-        level: "relational"
-    },
-    {
-        id: 6,
-        question: "Jika kita mengganti 10 km perjalanan mobil dengan sepeda, apa dampaknya terhadap jejak karbon?",
-        options: [
-            "Jejak karbon meningkat",
-            "Jejak karbon berkurang",
-            "Jejak karbon tetap sama",
-            "Jejak karbon tidak terpengaruh"
-        ],
-        correct: 1,
-        level: "relational"
-    },
-    
-    // LEVEL 4: ABSTRAK MELUAS
-    {
-        id: 7,
-        question: "Sebuah sekolah ingin mengurangi jejak karbon. Manakah strategi yang PALING EFEKTIF?",
-        options: [
-            "Hanya mematikan lampu di kelas",
-            "Program 'hari bebas kendaraan bermotor' + menanam cabai di sekolah",
-            "Membuat poster tentang lingkungan", 
-            "Mengadakan lomba menggambar bumi"
-        ],
-        correct: 1,
-        level: "extended_abstract"
-    },
-    {
-        id: 8,
-        question: "Jika seluruh siswa di Lombok menggunakan cidomo atau sepeda untuk pergi ke sekolah, apa dampak jangka panjangnya?",
-        options: [
-            "Hanya menghemat biaya transportasi",
-            "Mengurangi kemacetan dan emisi karbon di seluruh pulau",
-            "Membuat jalanan lebih ramai",
-            "Tidak ada dampak signifikan"
-        ],
-        correct: 1,
-        level: "extended_abstract"
-    }
-];
-
-// Update level mapping and calculation
-const levelMap = {
-    'unistructural': 'Uni-struktural',
-    'multistructural': 'Multi-struktural', 
-    'relational': 'Relasional',
-    'extended_abstract': 'Abstrak Meluas'
-};
-
-// Update level selection in games section
-function setupLevelSelection() {
-    const container = document.getElementById('levelSelection');
-    
-    const levels = [
-        { 
-            name: 'Uni-struktural', 
-            icon: '🌱', 
-            order: 0,
-            description: 'Memahami konsep dasar jejak karbon'
-        },
-        { 
-            name: 'Multi-struktural', 
-            icon: '🌿', 
-            order: 1,
-            description: 'Mengidentifikasi berbagai sumber dan solusi'
-        },
-        { 
-            name: 'Relasional', 
-            icon: '🌳', 
-            order: 2,
-            description: 'Memahami hubungan sebab-akibat'
-        },
-        { 
-            name: 'Abstrak Meluas', 
-            icon: '🏆', 
-            order: 3,
-            description: 'Membuat strategi dan berpikir sistemik'
-        }
-    ];
-
-    const currentLevelOrder = levels.find(l => l.name === studentData.level)?.order || 0;
-    
-    container.innerHTML = levels.map(level => {
-        let cardClass = 'level-card';
-        let statusClass = 'status-locked';
-        let statusText = 'Terkunci';
-        let clickHandler = '';
-        
-        if (level.order <= currentLevelOrder) {
-            cardClass += ' current';
-            statusClass = 'status-current';
-            statusText = 'Level Saat Ini';
-            clickHandler = `onclick="startGame('${level.name}')"`;
-        } else {
-            cardClass += ' locked';
-        }
-        
-        return `
-            <div class="${cardClass}" ${clickHandler}>
-                <span class="level-icon">${level.icon}</span>
-                <div class="level-title">${level.name}</div>
-                <div class="level-description">${level.description}</div>
-                <span class="level-status ${statusClass}">${statusText}</span>
-            </div>
-        `;
-    }).join('');
-}
-
-// Update level determination in assessment
-function calculateSOLOLevel(correctAnswers, totalQuestions) {
-    // Determine level based on number of correct answers
-    if (correctAnswers >= 7) return 'Abstrak Meluas';      // 7-8 correct
-    else if (correctAnswers >= 5) return 'Relasional';     // 5-6 correct  
-    else if (correctAnswers >= 3) return 'Multi-struktural'; // 3-4 correct
-    else return 'Uni-struktural';                          // 0-2 correct
-}
-
-// Update the assessment submission to use new level calculation
-async function submitAssessment() {
-    if (Object.keys(studentAnswers).length < soloQuestions.length) {
-        showInlineMessage('Silakan jawab semua pertanyaan terlebih dahulu!', 'error');
-        return;
-    }
-
-    // Show loading spinner
-    const submitBtn = document.getElementById('submitBtn');
-    const originalText = submitBtn.innerHTML;
-    submitBtn.innerHTML = '<span class="loading-spinner"></span>Menyimpan hasil...';
-    submitBtn.disabled = true;
-
-    // Calculate correct answers
-    let correctAnswers = 0;
-    soloQuestions.forEach(question => {
-        if (studentAnswers[question.id] === question.correct) {
-            correctAnswers++;
-        }
-    });
-
-    // Determine SOLO level based on score
-    const soloLevel = calculateSOLOLevel(correctAnswers, soloQuestions.length);
-
-    try {
-        const response = await fetch(API_ENDPOINT, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'text/plain;charset=utf-8'
+        // SOLO Taxonomy Assessment Questions - PEPADU KARBON
+        const soloQuestions = [
+            // LEVEL 1: UNI-STRUKTURAL
+            {
+                id: 1,
+                question: "Manakah yang merupakan sumber jejak karbon?",
+                options: [
+                    "Bernapas",
+                    "Berjalan kaki", 
+                    "Kendaraan bermotor",
+                    "Bersepeda"
+                ],
+                correct: 2,
+                level: "unistructural"
             },
-            body: JSON.stringify({
-                action: 'saveAssessment',
-                name: studentData.name,
-                answers: studentAnswers,
-                level: soloLevel,
-                score: correctAnswers,
-                totalQuestions: soloQuestions.length
-            })
-        });
-        
-        const data = await response.json();
-        
-        if (data.success) {
-            studentData.level = soloLevel;
-            studentData.hasAssessment = true;
-            document.getElementById('levelDisplay').textContent = `Level: ${soloLevel}`;
+            {
+                id: 2,
+                question: "Apa tujuan utama mengurangi jejak karbon?",
+                options: [
+                    "Menghemat uang",
+                    "Melindungi lingkungan",
+                    "Membuat teknologi baru",
+                    "Menambah populasi hewan"
+                ],
+                correct: 1,
+                level: "unistructural"
+            },
             
-            document.getElementById('assessmentSection').style.display = 'none';
-            document.getElementById('navigationMenu').classList.remove('hidden');
-            showFlipbook();
+            // LEVEL 2: MULTI-STRUKTURAL
+            {
+                id: 3,
+                question: "Manakah yang termasuk upaya mengurangi jejak karbon?<br>1. Menggunakan transportasi umum<br>2. Mematikan lampu saat tidak digunakan<br>3. Membakar sampah<br>4. Menanam pohon",
+                options: [
+                    "1, 2, dan 3",
+                    "1, 2, dan 4", 
+                    "2, 3, dan 4",
+                    "Semua benar"
+                ],
+                correct: 1,
+                level: "multistructural"
+            },
+            {
+                id: 4,
+                question: "Urutkan dari yang jejak karbonnya TERBESAR ke TERKECIL:",
+                options: [
+                    "Pesawat → Mobil → Sepeda → Cidomo",
+                    "Mobil → Sepeda → Cidomo → Pesawat",
+                    "Sepeda → Cidomo → Mobil → Pesawat", 
+                    "Cidomo → Sepeda → Mobil → Pesawat"
+                ],
+                correct: 0,
+                level: "multistructural"
+            },
             
-            showInlineMessage(`Asesmen selesai! Kamu berada di level ${soloLevel}`, 'success');
-        } else {
-            showInlineMessage('Gagal menyimpan hasil asesmen. Silakan coba lagi.', 'error');
-            submitBtn.innerHTML = originalText;
-            submitBtn.disabled = false;
-        }
-        
-    } catch (error) {
-        console.error('Error submitting assessment:', error);
-        showInlineMessage('Terjadi kesalahan. Silakan coba lagi.', 'error');
-        submitBtn.innerHTML = originalText;
-        submitBtn.disabled = false;
-    }
-}        ];
+            // LEVEL 3: RELASIONAL
+            {
+                id: 5,
+                question: "Mengapa makanan yang ditanam lokal memiliki jejak karbon lebih rendah daripada makanan impor?",
+                options: [
+                    "Karena lebih murah",
+                    "Karena tidak membutuhkan transportasi jauh",
+                    "Karena lebih sehat",
+                    "Karena lebih enak"
+                ],
+                correct: 1,
+                level: "relational"
+            },
+            {
+                id: 6,
+                question: "Jika kita mengganti 10 km perjalanan mobil dengan sepeda, apa dampaknya terhadap jejak karbon?",
+                options: [
+                    "Jejak karbon meningkat",
+                    "Jejak karbon berkurang",
+                    "Jejak karbon tetap sama",
+                    "Jejak karbon tidak terpengaruh"
+                ],
+                correct: 1,
+                level: "relational"
+            },
+            
+            // LEVEL 4: ABSTRAK MELUAS
+            {
+                id: 7,
+                question: "Sebuah sekolah ingin mengurangi jejak karbon. Manakah strategi yang PALING EFEKTIF?",
+                options: [
+                    "Hanya mematikan lampu di kelas",
+                    "Program 'hari bebas kendaraan bermotor' + menanam cabai di sekolah",
+                    "Membuat poster tentang lingkungan", 
+                    "Mengadakan lomba menggambar bumi"
+                ],
+                correct: 1,
+                level: "extended_abstract"
+            },
+            {
+                id: 8,
+                question: "Jika seluruh siswa di Lombok menggunakan cidomo atau sepeda untuk pergi ke sekolah, apa dampak jangka panjangnya?",
+                options: [
+                    "Hanya menghemat biaya transportasi",
+                    "Mengurangi kemacetan dan emisi karbon di seluruh pulau",
+                    "Membuat jalanan lebih ramai",
+                    "Tidak ada dampak signifikan"
+                ],
+                correct: 1,
+                level: "extended_abstract"
+            }
+        ];
+
+        // Level mapping
+        const levelMap = {
+            'unistructural': 'Uni-struktural',
+            'multistructural': 'Multi-struktural', 
+            'relational': 'Relasional',
+            'extended_abstract': 'Abstrak Meluas'
+        };
 
         // Initialize app
         async function initApp() {
@@ -1681,8 +1539,8 @@ async function submitAssessment() {
                 const data = await response.json();
                 if (data.success) {
                     siteInfo = data.data;
-                    document.getElementById('siteTitle').textContent = siteInfo.title || 'Platform Pembelajaran';
-                    document.getElementById('siteDescription').textContent = siteInfo.description || 'Platform pembelajaran interaktif';
+                    document.getElementById('siteTitle').textContent = siteInfo.title || 'PEPADU KARBON';
+                    document.getElementById('siteDescription').textContent = siteInfo.description || 'Platform pembelajaran interaktif jejak karbon';
                 }
             } catch (error) {
                 console.error('Error loading site info:', error);
@@ -1943,6 +1801,15 @@ async function submitAssessment() {
             }
         }
 
+        // Calculate SOLO level based on score
+        function calculateSOLOLevel(correctAnswers, totalQuestions) {
+            // Determine level based on number of correct answers
+            if (correctAnswers >= 7) return 'Abstrak Meluas';      // 7-8 correct
+            else if (correctAnswers >= 5) return 'Relasional';     // 5-6 correct  
+            else if (correctAnswers >= 3) return 'Multi-struktural'; // 3-4 correct
+            else return 'Uni-struktural';                          // 0-2 correct
+        }
+
         // Submit assessment
         async function submitAssessment() {
             if (Object.keys(studentAnswers).length < assessmentQuestions.length) {
@@ -1956,33 +1823,16 @@ async function submitAssessment() {
             submitBtn.innerHTML = '<span class="loading-spinner"></span>Menyimpan hasil...';
             submitBtn.disabled = true;
 
-            // Calculate SOLO level based on last correct answer in sequence
-            let soloLevel = 'Prestructural';
+            // Calculate correct answers
             let correctAnswers = 0;
-            let lastCorrectLevel = 'Prestructural';
-
-            // Check answers in order (1 to 5)
-            for (let i = 0; i < assessmentQuestions.length; i++) {
-                const question = assessmentQuestions[i];
+            soloQuestions.forEach(question => {
                 if (studentAnswers[question.id] === question.correct) {
                     correctAnswers++;
-                    lastCorrectLevel = question.level;
-                } else {
-                    // Stop at first wrong answer - level is determined by last correct answer
-                    break;
                 }
-            }
+            });
 
-            // Map level names to display names
-            const levelMap = {
-                'prestructural': 'Prestructural',
-                'unistructural': 'Unistructural', 
-                'multistructural': 'Multistructural',
-                'relational': 'Relational',
-                'extended_abstract': 'Extended Abstract'
-            };
-
-            soloLevel = levelMap[lastCorrectLevel] || 'Prestructural';
+            // Determine SOLO level based on score
+            const soloLevel = calculateSOLOLevel(correctAnswers, soloQuestions.length);
 
             try {
                 const response = await fetch(API_ENDPOINT, {
@@ -1995,7 +1845,8 @@ async function submitAssessment() {
                         name: studentData.name,
                         answers: studentAnswers,
                         level: soloLevel,
-                        score: correctAnswers
+                        score: correctAnswers,
+                        totalQuestions: soloQuestions.length
                     })
                 });
                 
@@ -2009,6 +1860,8 @@ async function submitAssessment() {
                     document.getElementById('assessmentSection').style.display = 'none';
                     document.getElementById('navigationMenu').classList.remove('hidden');
                     showFlipbook();
+                    
+                    showInlineMessage(`Asesmen selesai! Kamu berada di level ${soloLevel}`, 'success');
                 } else {
                     showInlineMessage('Gagal menyimpan hasil asesmen. Silakan coba lagi.', 'error');
                     submitBtn.innerHTML = originalText;
@@ -2394,29 +2247,28 @@ async function submitAssessment() {
             
             const levels = [
                 { 
-                    name: 'Prestructural', 
+                    name: 'Uni-struktural', 
                     icon: '🌱', 
-                    order: 0
+                    order: 0,
+                    description: 'Memahami konsep dasar jejak karbon'
                 },
                 { 
-                    name: 'Unistructural', 
+                    name: 'Multi-struktural', 
                     icon: '🌿', 
-                    order: 1
+                    order: 1,
+                    description: 'Mengidentifikasi berbagai sumber dan solusi'
                 },
                 { 
-                    name: 'Multistructural', 
+                    name: 'Relasional', 
                     icon: '🌳', 
-                    order: 2
+                    order: 2,
+                    description: 'Memahami hubungan sebab-akibat'
                 },
                 { 
-                    name: 'Relational', 
+                    name: 'Abstrak Meluas', 
                     icon: '🏆', 
-                    order: 3
-                },
-                { 
-                    name: 'Extended Abstract', 
-                    icon: '🎯', 
-                    order: 4
+                    order: 3,
+                    description: 'Membuat strategi dan berpikir sistemik'
                 }
             ];
 
@@ -2428,12 +2280,7 @@ async function submitAssessment() {
                 let statusText = 'Terkunci';
                 let clickHandler = '';
                 
-                if (level.order < currentLevelOrder) {
-                    cardClass += ' unlocked';
-                    statusClass = 'status-unlocked';
-                    statusText = 'Selesai';
-                    clickHandler = `onclick="startGame('${level.name}')"`;
-                } else if (level.order === currentLevelOrder) {
+                if (level.order <= currentLevelOrder) {
                     cardClass += ' current';
                     statusClass = 'status-current';
                     statusText = 'Level Saat Ini';
@@ -2446,6 +2293,7 @@ async function submitAssessment() {
                     <div class="${cardClass}" ${clickHandler}>
                         <span class="level-icon">${level.icon}</span>
                         <div class="level-title">${level.name}</div>
+                        <div class="level-description">${level.description}</div>
                         <span class="level-status ${statusClass}">${statusText}</span>
                     </div>
                 `;
@@ -2595,7 +2443,7 @@ async function submitAssessment() {
             let newLevel = studentData.level;
             
             if (percentage >= 80) { // 80% or higher to level up
-                const levels = ['Prestructural', 'Unistructural', 'Multistructural', 'Relational', 'Extended Abstract'];
+                const levels = ['Uni-struktural', 'Multi-struktural', 'Relasional', 'Abstrak Meluas'];
                 const currentIndex = levels.indexOf(studentData.level);
                 const gameIndex = levels.indexOf(currentGameLevel);
                 
@@ -2764,8 +2612,6 @@ async function submitAssessment() {
 
             // Display timeline
             displayTimeline(historyData.timeline || []);
-            
-
         }
 
         // Display empty history
@@ -2780,8 +2626,6 @@ async function submitAssessment() {
                     <p>Mulai belajar untuk melihat riwayat aktivitas kamu!</p>
                 </div>
             `;
-            
-
         }
 
         // Display timeline
@@ -2848,8 +2692,6 @@ async function submitAssessment() {
             container.innerHTML = timelineHTML;
         }
 
-
-
         // Save study time before page unload
         window.addEventListener('beforeunload', function() {
             // Track current page time before leaving
@@ -2859,5 +2701,5 @@ async function submitAssessment() {
             saveStudyTime();
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98ffc6200503a396',t:'MTc2MDcwMzg3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
